@@ -1,0 +1,101 @@
+[
+    {
+        "id": 1,
+        "nombre": "Max",
+        "tipo": "Perro",
+        "raza": "Labrador",
+        "edad": 3,
+        "peso": 25.5,
+        "dueno": "Carlos Pérez"
+    },
+    {
+        "id": 2,
+        "nombre": "Luna",
+        "tipo": "Gato",
+        "raza": "Siamés",
+        "edad": 2,
+        "peso": 4.2,
+        "dueno": "María González"
+    },
+    {
+        "id": 3,
+        "nombre": "Rocky",
+        "tipo": "Perro",
+        "raza": "Pastor Alemán",
+        "edad": 5,
+        "peso": 32,
+        "dueno": "Pedro Soto"
+    },
+    {
+        "id": 4,
+        "nombre": "Misi",
+        "tipo": "Gato",
+        "raza": "Persa",
+        "edad": 4,
+        "peso": 5.1,
+        "dueno": "Ana Martínez"
+    },
+    {
+        "id": 5,
+        "nombre": "Toby",
+        "tipo": "Perro",
+        "raza": "Bulldog",
+        "edad": 2,
+        "peso": 18.3,
+        "dueno": "Luis Fernández"
+    },
+    {
+        "id": 6,
+        "nombre": "Nala",
+        "tipo": "Gato",
+        "raza": "Bengalí",
+        "edad": 1,
+        "peso": 3.8,
+        "dueno": "Camila Herrera"
+    },
+    {
+        "id": 7,
+        "nombre": "Bobby",
+        "tipo": "Perro",
+        "raza": "Golden Retriever",
+        "edad": 6,
+        "peso": 30,
+        "dueno": "Diego Morales"
+    },
+    {
+        "id": 8,
+        "nombre": "Coco",
+        "tipo": "Conejo",
+        "raza": "Mini Lop",
+        "edad": 1,
+        "peso": 1.5,
+        "dueno": "Valentina Ruiz"
+    },
+    {
+        "id": 9,
+        "nombre": "Simba",
+        "tipo": "Gato",
+        "raza": "Maine Coon",
+        "edad": 3,
+        "peso": 7.2,
+        "dueno": "Andrés López"
+    },
+    {
+        "id": 10,
+        "nombre": "Thor",
+        "tipo": "Perro",
+        "raza": "Rottweiler",
+        "edad": 4,
+        "peso": 40.5,
+        "dueno": "Sofía Castillo"
+    },
+    {
+        "id": 11,
+        "nombre": "LAZZY",
+        "tipo": "Perro",
+        "raza": "PASTOR ALEMAN",
+        "edad": 1,
+        "peso": 20,
+        "dueno": "JUANKITA"
+    }
+]
