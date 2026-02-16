@@ -1,0 +1,114 @@
+<div class="container">
+  <h1>Sistema de Gestión de Mascotas - Veterinaria</h1>
+
+  <!-- Mensaje de notificación -->
+  <div *ngIf="mensaje" class="mensaje" [ngClass]="tipoMensaje">
+    {{ mensaje }}
+  </div>
+
+  <!-- Filtros -->
+  <div class="filtros">
+    <h3>Filtros de búsqueda</h3>
+    <div class="filtros-grupo">
+      <div class="campo">
+        <label>Tipo:</label>
+        <select [(ngModel)]="filtroTipo">
+          <option value="">Todos</option>
+          <option value="Perro">Perro</option>
+          <option value="Gato">Gato</option>
+          <option value="Conejo">Conejo</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label>Raza:</label>
+        <input type="text" [(ngModel)]="filtroRaza" placeholder="Buscar por raza...">
+      </div>
+      <button class="btn btn-filtrar" (click)="aplicarFiltros()">Filtrar</button>
+      <button class="btn btn-limpiar" (click)="limpiarFiltros()">Limpiar</button>
+    </div>
+  </div>
+
+  <!-- Botón agregar -->
+  <button class="btn btn-agregar" (click)="abrirFormulario()" *ngIf="!mostrarFormulario">
+    + Nueva Mascota
+  </button>
+
+  <!-- Formulario -->
+  <div class="formulario" *ngIf="mostrarFormulario">
+    <h3>{{ editando ? 'Editar Mascota' : 'Nueva Mascota' }}</h3>
+    <div class="form-grid">
+      <div class="campo">
+        <label>Nombre: *</label>
+        <input type="text" [(ngModel)]="mascotaForm.nombre" placeholder="Nombre de la mascota">
+      </div>
+      <div class="campo">
+        <label>Tipo: *</label>
+        <select [(ngModel)]="mascotaForm.tipo">
+          <option value="">Seleccione...</option>
+          <option value="Perro">Perro</option>
+          <option value="Gato">Gato</option>
+          <option value="Conejo">Conejo</option>
+          <option value="Ave">Ave</option>
+          <option value="Otro">Otro</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label>Raza: *</label>
+        <input type="text" [(ngModel)]="mascotaForm.raza" placeholder="Raza">
+      </div>
+      <div class="campo">
+        <label>Edad (años): *</label>
+        <input type="number" [(ngModel)]="mascotaForm.edad" min="0">
+      </div>
+      <div class="campo">
+        <label>Peso (kg): *</label>
+        <input type="number" [(ngModel)]="mascotaForm.peso" min="0" step="0.1">
+      </div>
+      <div class="campo">
+        <label>Dueño: *</label>
+        <input type="text" [(ngModel)]="mascotaForm.dueno" placeholder="Nombre del dueño">
+      </div>
+    </div>
+    <div class="form-botones">
+      <button class="btn btn-guardar" (click)="guardar()">
+        {{ editando ? 'Actualizar' : 'Guardar' }}
+      </button>
+      <button class="btn btn-cancelar" (click)="cancelar()">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- Tabla de mascotas -->
+  <div class="tabla-container">
+    <h3>Mascotas Registradas ({{ mascotas.length }})</h3>
+    <table *ngIf="mascotas.length > 0">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Tipo</th>
+          <th>Raza</th>
+          <th>Edad</th>
+          <th>Peso (kg)</th>
+          <th>Dueño</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let mascota of mascotas">
+          <td>{{ mascota.id }}</td>
+          <td>{{ mascota.nombre }}</td>
+          <td>{{ mascota.tipo }}</td>
+          <td>{{ mascota.raza }}</td>
+          <td>{{ mascota.edad }} años</td>
+          <td>{{ mascota.peso }}</td>
+          <td>{{ mascota.dueno }}</td>
+          <td class="acciones">
+            <button class="btn btn-editar" (click)="editarMascota(mascota)">Editar</button>
+            <button class="btn btn-eliminar" (click)="eliminarMascota(mascota.id)">Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p *ngIf="mascotas.length === 0" class="sin-datos">No se encontraron mascotas.</p>
+  </div>
+</div>
